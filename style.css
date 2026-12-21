@@ -1,14 +1,12 @@
 /* Himmelfargene kan gli over i hverandre fordi de er registrert som farger */
-@property --himmel-topp { syntax: '<color>'; inherits: true; initial-value: #C4DCEB; }
-@property --himmel-bunn { syntax: '<color>'; inherits: true; initial-value: #EEF0EA; }
-@property --himmel-horisont { syntax: '<color>'; inherits: true; initial-value: #F7E9D2; }
+@property --himmel-topp { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
+@property --himmel-bunn { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
+@property --himmel-horisont { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
 
 /* Farger for lys modus, skumring og mørk modus */
 :root {
 	--bakgrunn: #EEEEED;
-	/* Dag: ren, lys blågrå bakgrunn uten gradient
-	   (tidligere forsøk – disig: #C4DCEB/#EEF0EA/#F7E9D2, vinterhimmel: #6FB3E8/#E6F2FA/#FFE3B8,
-	   sommerdag: #A7CBE3/#F4EEE4/#FFC9A0) */
+	/* Dag: ren, lys blågrå bakgrunn uten gradient */
 	--himmel-topp: #EAECEE;
 	--himmel-bunn: #EAECEE;
 	--himmel-horisont: #EAECEE;
@@ -29,9 +27,10 @@
 [data-tema="skumring"] {
 	--bakgrunn: #3B2A5C;
 	--himmel-topp: #2E2150;
-	--himmel-bunn: #7A4A6E;
-	/* Soloppgang/solnedgang: rosa og fersken nede ved horisonten */
-	--himmel-horisont: #E89A86;
+	--himmel-bunn: #6A3E62;
+	/* Soloppgang/solnedgang: varm rustrød nede ved horisonten
+	   (mørk nok til at lys tekst og lenker har god kontrast, WCAG AA) */
+	--himmel-horisont: #7F3B33;
 	--tekst: #F3E9DC;
 	--lenke: #FFB38A;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
@@ -42,8 +41,6 @@ body {
 	background: var(--bakgrunn) linear-gradient(to bottom, var(--himmel-topp) 0%, var(--himmel-bunn) 70%, var(--himmel-horisont) 100%) fixed;
 	min-height: 100vh;
 	transition: --himmel-topp 2s ease, --himmel-bunn 2s ease, --himmel-horisont 2s ease, background-color 2s ease, color 2s ease;
-	/* font-family: "Anonymous Pro", "anonymous-pro-1","anonymous-pro-2", monospace; */
-	/* font-family: "Source Serif 4", Georgia, serif; */
 	font-family: "Lexend Deca", system-ui, sans-serif;
 	font-size: 100%;
 	font-weight: 400;
@@ -61,17 +58,10 @@ a:hover{
 	text-decoration: none;
 	font-weight: 800;
 }
-/*@keyframes  random {
-	80% { background-color: #EEEEED; color: #111; }
-    80% { background-color: hsl(233, 97, 80); color: hsl(233, 97, 20) ; }
-    33% { background-color: hsl(188, 69, 81); color: hsl(188, 69, 20); }
-    80% { background-color: hsl(44, 69, 81); color:hsl(44, 69, 20) ; }
-    33% { background-color: hsl(359, 69, 81); color: hsl(359, 69, 20); }
-}*/
-
-
 .container {
 	margin: 0 auto;
+	/* Plass til knappene øverst til høyre, så de ikke dekker navnet */
+	padding-top: 3rem;
 }
 .content {
 	width: 75%;
@@ -109,23 +99,19 @@ h1, .SoMe, p {
 	}
 }
 
-/* Visk bort vanlig tekst med musepekeren – lenkene blir stående */
 /* Stor sirkel som musepeker, så det er lett å se hvor man visker (hotspot i midten) */
 body {
 	cursor: var(--peker) 24 24, auto;
 }
 
+/* Visk bort vanlig tekst med musepekeren – lenkene blir stående.
+   Ordet viskes bort litt for hvert strøk. --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
 .visk {
 	/* Litt større treffområde rundt hvert ord, så sirkelen visker mer enn bare midtpunktet */
 	padding: 0.4em 0.15em;
 	margin: -0.4em -0.15em;
 	/* inline (ikke inline-block), så komma og punktum holder seg sammen med ordet foran ved linjeskift */
 	display: inline;
-}
-
-/* Ordet viskes bort litt for hvert strøk med pekeren.
-   --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
-.visk {
 	--igjen: 1;
 	opacity: var(--igjen);
 	filter: blur(calc((1 - var(--igjen)) * 5px));
@@ -137,6 +123,11 @@ body {
 	.visk {
 		transition: none;
 		filter: none;
+	}
+	body,
+	a,
+	.tema-bryter svg {
+		transition: none;
 	}
 }
 
@@ -201,7 +192,7 @@ body {
 
 /* ===== Stil: Nabla =====
    Nabla er en fargefont med ferdige 3D-blokkbokstaver. Den er laget for store titler,
-   så vi bruker den bare på navnet, og beholder Lexend Deca i brødteksten. */
+   så vi bruker den på navnet og lenkene, og beholder Lexend Deca i brødteksten. */
 [data-stil="nabla"] #logo {
 	font-family: "Nabla", system-ui;
 	font-weight: 400;
@@ -209,9 +200,6 @@ body {
 	line-height: 1.1;
 }
 [data-stil="nabla"] #logo a {
-	/* Fargefonten har egne farger, så lenkefarge og gradient slås av her */
-	background: none;
-	-webkit-text-fill-color: currentColor;
 	text-decoration: none;
 	font-weight: 400;
 }
@@ -279,7 +267,7 @@ body {
 	font-weight: 600;
 }
 .stil-meny button[aria-pressed="true"]::after {
-	content: " ✓";
+	content: " ✓" / "";
 }
 .stil-knapp:focus-visible,
 .stil-meny button:focus-visible {
@@ -292,8 +280,6 @@ body {
 	font-family: "Nabla", system-ui;
 	font-weight: 400;
 	text-decoration: none;
-	/* Fargefonten har egne farger */
-	-webkit-text-fill-color: currentColor;
 }
 /* Nabla har ikke vekt, men dybde (EDPT). Ved hover blir bokstavene dypere og "tyngre" */
 [data-stil="nabla"] .content p a,
