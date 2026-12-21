@@ -1,0 +1,61 @@
+body {
+	background: #EEEEED;
+	font-family: "Anonymous Pro", "anonymous-pro-1","anonymous-pro-2", monospace;
+	font-size: 100%;
+	font-weight: 700;
+	color: #111;
+	-webkit-animation: random 16s infinite;
+	animation: random 16s infinite;
+}
+a, a:visited{
+	color: #102BFB;
+}
+a:hover{
+	text-decoration: none;
+}
+/*@keyframes  random {
+	80% { background-color: #EEEEED; color: #111; }
+    80% { background-color: hsl(233, 97, 80); color: hsl(233, 97, 20) ; }
+    33% { background-color: hsl(188, 69, 81); color: hsl(188, 69, 20); }
+    80% { background-color: hsl(44, 69, 81); color:hsl(44, 69, 20) ; }
+    33% { background-color: hsl(359, 69, 81); color: hsl(359, 69, 20); }
+}*/
+
+@keyframes  random {
+	40% { background-color: #EEEEED; color:#111;}
+    60% { background-color: #020138; color:#020138;}
+	85% { background-color: #020138; color:#020138;}
+	100% { background-color: #EEEEED; color:#111;}
+}
+
+.container {
+	margin: 0 auto;
+}
+.content {
+	width: 75%;
+	margin: 8%;
+}
+
+h1, .SoMe, p {
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+/*media queries*/
+
+@media (min-width: 768px) {
+	.content {
+		margin: 7% auto;
+	}
+
+	h1, .SoMe, p {
+	font-size: 1.625rem;
+	margin-bottom: 2.5rem;
+	}
+ }
+
+@media (min-width: 1200px) {
+	.content {
+	max-width: 50rem;
+	}
+}
