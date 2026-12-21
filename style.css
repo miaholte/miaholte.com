@@ -60,7 +60,7 @@ a:hover{
 }
 .container {
 	margin: 0 auto;
-	/* Plass til knappene øverst til høyre, så de ikke dekker navnet */
+	/* Plass til knappene øverst til høyre, så de ikke dekker navnet (bare på smale skjermer) */
 	padding-top: 3rem;
 }
 .content {
@@ -68,20 +68,23 @@ a:hover{
 	margin: 8%;
 }
 
-/* Tekststørrelsen følger skjermen: den vokser med både bredde og høyde,
-   så teksten fyller store flater uten å bli for stor på brede, lave skjermer.
-   Minst 1rem (16 px), maks 7rem (112 px). */
+/* Tekststørrelsen følger skjermen (bredde og høyde), men er tilpasset så alt innholdet
+   får plass uten å scrolle på desktop. Minst 1rem (16 px), maks 5rem (80 px). */
 .content,
 h1, .SoMe, p {
-	font-size: clamp(1rem, calc(0.5rem + min(3.6vw, 5.8vh)), 7rem);
+	font-size: clamp(1rem, min(2.9vw, 4.7vh), 5rem);
 	line-height: 1.6;
 }
 
 /*media queries*/
 
 @media (min-width: 768px) {
+	.container {
+		padding-top: 0;
+	}
 	.content {
-		margin: 7% auto;
+		/* Luft over og under, målt i skjermhøyde, så innholdet holder seg over folden */
+		margin: max(4.5rem, 8vh) auto;
 	}
 
 	h1, .SoMe, p {
@@ -253,17 +256,17 @@ body {
 	outline-offset: 2px;
 }
 
-/* Nabla i lys modus: fontens innebygde blå palett (nr. 2) */
+/* Nabla i lys modus: fontens farger byttes ut med nyanser av den opprinnelige blåfargen (#102BFB) */
 @font-palette-values --nabla-bla {
 	font-family: "Nabla";
-	base-palette: 2;
+	override-colors: 0 #0A1A99, 1 #102BFB, 2 #5A6CFF, 3 #C9D0FF, 4 #0D22C8, 5 #8FA0FF, 6 #07126B, 7 #3349FC, 8 #AEB9FF, 9 #1B35FF;
 }
 
 /* ===== Stil: Nabla =====
    Nabla ligger på siden selv (fonts/nabla.woff2), ikke via Google Fonts.
    Fila har to fargeversjoner: COLRv1 (Chrome, Firefox, Edge, Brave på PC/Mac/Android)
    og SVG (Safari og alle nettlesere på iPhone/iPad). Med SVG-versjonen får man de
-   originale fargene, men ikke dybde-animasjonen eller den blå paletten. */
+   originale fargene, men ikke dybde-animasjonen eller de blå fargene. */
 @font-face {
 	font-family: "Nabla";
 	src: url("fonts/nabla.woff2") format("woff2");
@@ -276,7 +279,7 @@ body {
 	font-family: "Nabla", system-ui;
 	font-weight: 400;
 	/* Navnet er ca. dobbelt så stort som brødteksten */
-	font-size: clamp(2.5rem, calc(1rem + min(7.5vw, 12vh)), 14rem);
+	font-size: clamp(2.5rem, min(5.6vw, 9vh), 10rem);
 	line-height: 1.1;
 }
 [data-stil="nabla"] #logo a {
