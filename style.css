@@ -55,14 +55,19 @@ body {
 	cursor: var(--peker) 24 24, auto;
 }
 
-/* Lenker: understrek som forsvinner ved hover */
+/* Lenker: ingen understrek, men understrek ved hover.
+   (Lenkene skiller seg fra teksten med den rutete fonten, ikke bare med farge.) */
 a,
 a:visited {
 	color: var(--lenke);
-	text-decoration-color: var(--lenke);
+	text-decoration: none;
 }
 a:hover {
-	text-decoration: none;
+	text-decoration: underline;
+	text-decoration-color: var(--lenke);
+	/* Tykkere og litt lavere understrek, så den skiller seg fra linjene i den rutete fonten */
+	text-decoration-thickness: max(3px, 0.1em);
+	text-underline-offset: 0.3em;
 }
 
 /* ---------- Typografi (Jersey) ----------
