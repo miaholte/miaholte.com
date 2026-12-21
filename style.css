@@ -263,13 +263,16 @@ body {
 }
 
 /* ===== Stil: Nabla =====
-   Nabla ligger på siden selv (fonts/nabla.woff2), ikke via Google Fonts.
-   Fila har to fargeversjoner: COLRv1 (Chrome, Firefox, Edge, Brave på PC/Mac/Android)
-   og SVG (Safari og alle nettlesere på iPhone/iPad). Med SVG-versjonen får man de
+   Nabla ligger på siden selv, ikke via Google Fonts, i to filer:
+   nabla.woff2 (COLRv1: Chrome, Firefox, Edge, Brave på PC/Mac/Android) og
+   nabla-svg.woff2 (SVG: Safari og alle nettlesere på iPhone/iPad). Med SVG-versjonen får man de
    originale fargene, men ikke dybde-animasjonen eller de blå fargene. */
 @font-face {
 	font-family: "Nabla";
-	src: url("fonts/nabla.woff2") format("woff2");
+	/* Nettlesere som kan COLRv1, tar første fil. Andre (iPhone/Safari) tar SVG-fila. */
+	src: url("fonts/nabla.woff2") format("woff2") tech(color-COLRv1),
+	     url("fonts/nabla-svg.woff2") format("woff2") tech(color-SVG),
+	     url("fonts/nabla-svg.woff2") format("woff2");
 	font-display: swap;
 }
 
