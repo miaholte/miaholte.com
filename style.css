@@ -78,6 +78,22 @@ h1, .SoMe, p {
 
 /*media queries*/
 
+/* Mobil: større tekst som fyller bredden, men alt holder seg over folden */
+@media (max-width: 767px) {
+	.content {
+		width: auto;
+		margin: 1.25rem;
+	}
+	.content,
+	h1, .SoMe, p {
+		font-size: clamp(1.25rem, 6vw, 2.5rem);
+		line-height: 1.45;
+	}
+	h1, .SoMe, p {
+		margin: 0 0 0.75em;
+	}
+}
+
 @media (min-width: 768px) {
 	.container {
 		padding-top: 0;
@@ -256,10 +272,19 @@ body {
 	outline-offset: 2px;
 }
 
-/* Nabla i lys modus: fontens farger byttes ut med nyanser av den opprinnelige blåfargen (#102BFB) */
+/* Nabla-farger: forsiden har samme farge som lenkene i hvert tema, sidene er skyggetoner.
+   Plassene følger fontens oppbygning: 0/4/6 forside, 1 mørkeste side, 2–3 sider, 5/7 lys kant, 8–9 lyseste glans */
 @font-palette-values --nabla-bla {
 	font-family: "Nabla";
-	override-colors: 0 #0A1A99, 1 #102BFB, 2 #5A6CFF, 3 #C9D0FF, 4 #0D22C8, 5 #8FA0FF, 6 #07126B, 7 #3349FC, 8 #AEB9FF, 9 #1B35FF;
+	override-colors: 0 #102BFB, 1 #07126B, 2 #0D22C8, 3 #0A1A99, 4 #102BFB, 5 #5A6CFF, 6 #102BFB, 7 #5A6CFF, 8 #AEB9FF, 9 #E4E8FF;
+}
+@font-palette-values --nabla-fersken {
+	font-family: "Nabla";
+	override-colors: 0 #FFB38A, 1 #B9553A, 2 #E8875F, 3 #DD7B55, 4 #FFB38A, 5 #FFC99A, 6 #FFB38A, 7 #FFC99A, 8 #FFDFA3, 9 #FFEDBF;
+}
+@font-palette-values --nabla-natt {
+	font-family: "Nabla";
+	override-colors: 0 #8FA0FF, 1 #3A46A8, 2 #5F6FDB, 3 #5867D0, 4 #8FA0FF, 5 #B5C1FF, 6 #8FA0FF, 7 #B5C1FF, 8 #D6DDFF, 9 #F2F4FF;
 }
 
 /* ===== Stil: Nabla =====
@@ -311,4 +336,26 @@ body {
 [data-stil="nabla"][data-tema="lys"] #logo a,
 [data-stil="nabla"][data-tema="lys"] .content p a {
 	font-palette: --nabla-bla;
+}
+[data-stil="nabla"][data-tema="skumring"] #logo a,
+[data-stil="nabla"][data-tema="skumring"] .content p a {
+	font-palette: --nabla-fersken;
+}
+[data-stil="nabla"][data-tema="mork"] #logo a,
+[data-stil="nabla"][data-tema="mork"] .content p a {
+	font-palette: --nabla-natt;
+}
+
+/* Knappene og menyen øverst skal alltid ligge over teksten */
+.stil-velger,
+.sprak-bryter,
+.tema-bryter {
+	z-index: 10;
+}
+
+/* Nabla-navnet på mobil (må stå etter Nabla-reglene over) */
+@media (max-width: 767px) {
+	[data-stil="nabla"] #logo {
+		font-size: clamp(2.5rem, 12vw, 5rem);
+	}
 }
