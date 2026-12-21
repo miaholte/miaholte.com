@@ -5,7 +5,7 @@
   <meta name="description" content="Interaksjonsdesigner med lang erfaring">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <title>Mia Holte - interaksjonsdesigner</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -39,10 +39,27 @@
 	}
 	document.documentElement.dataset.tema = valgtTema();
 
-	// Stil fra temavelgeren. Forhåndsvis med ?stil=nabla bak adressen
-	var stil = new URLSearchParams(location.search).get('stil');
-	if (!stil) { try { stil = localStorage.getItem('stil'); } catch (e) {} }
-	if (stil) document.documentElement.dataset.stil = stil;
+	// Stil: Glitch i helgene (fra fredag kl. 16 til søndag midnatt), ellers standard.
+	// Et valg i penselmenyen gjelder resten av besøket. Forhåndsvis med ?stil=glitch eller ?stil=standard
+	var HELG_START_FREDAG = 16; // klokkeslett fredag når helgestilen starter
+	function stilForKlokka() {
+		var n = new Date(), dag = n.getDay(); // 0 = søndag, 5 = fredag, 6 = lørdag
+		var helg = dag === 6 || dag === 0 || (dag === 5 && n.getHours() >= HELG_START_FREDAG);
+		return helg ? 'glitch' : '';
+	}
+	function valgtStil() {
+		var iAdressen = new URLSearchParams(location.search).get('stil');
+		if (iAdressen === 'glitch') return 'glitch';
+		if (iAdressen === 'standard') return '';
+		var valgt = null;
+		try { valgt = sessionStorage.getItem('stil'); } catch (e) {}
+		return valgt !== null ? valgt : stilForKlokka();
+	}
+	function settStil(stil) {
+		if (stil) document.documentElement.dataset.stil = stil;
+		else delete document.documentElement.dataset.stil;
+	}
+	settStil(valgtStil());
 </script>
 
 </head>
@@ -55,7 +72,7 @@
 		</button>
 		<div class="stil-meny" id="stil-meny" hidden>
 			<button type="button" data-stil-valg="">Standard</button>
-			<button type="button" data-stil-valg="nabla">Nabla</button>
+			<button type="button" data-stil-valg="glitch">Glitch</button>
 		</div>
 	</div>
 	<button class="sprak-bryter" type="button" lang="en" aria-label="EN – Switch to English">EN</button>
@@ -169,9 +186,8 @@
 	stilMeny.querySelectorAll('[data-stil-valg]').forEach(function (k) {
 		k.addEventListener('click', function () {
 			var valg = k.dataset.stilValg;
-			if (valg) document.documentElement.dataset.stil = valg;
-			else delete document.documentElement.dataset.stil;
-			try { localStorage.setItem('stil', valg); } catch (e) {}
+			settStil(valg);
+			try { sessionStorage.setItem('stil', valg); } catch (e) {}
 			oppdaterStilValg();
 			visStilMeny(false);
 			stilKnapp.focus();
@@ -203,6 +219,8 @@
 	setInterval(function () {
 		document.documentElement.dataset.tema = valgtTema();
 		oppdaterBryter();
+		settStil(valgtStil());
+		oppdaterStilValg();
 	}, 60000);
 	</script>
 

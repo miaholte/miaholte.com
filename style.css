@@ -49,14 +49,12 @@ body {
 a, a:visited{
 	color: var(--lenke);
 }
-/* Lenkene blir fete ved hover, fargen er den samme */
+/* Lenkeeffekt (standard): understrek som forsvinner ved hover */
 a {
 	text-decoration-color: var(--lenke);
-	transition: font-weight 0.3s ease;
 }
 a:hover{
 	text-decoration: none;
-	font-weight: 800;
 }
 .container {
 	margin: 0 auto;
@@ -142,7 +140,6 @@ body {
 		filter: none;
 	}
 	body,
-	a,
 	.tema-bryter svg {
 		transition: none;
 	}
@@ -272,78 +269,46 @@ body {
 	outline-offset: 2px;
 }
 
-/* Nabla-farger: forsiden har samme farge som lenkene i hvert tema, sidene er skyggetoner.
-   Plassene følger fontens oppbygning: 0/4/6 forside, 1 mørkeste side, 2–3 sider, 5/7 lys kant, 8–9 lyseste glans */
-@font-palette-values --nabla-bla {
-	font-family: "Nabla";
-	override-colors: 0 #102BFB, 1 #07126B, 2 #0D22C8, 3 #0A1A99, 4 #102BFB, 5 #5A6CFF, 6 #102BFB, 7 #5A6CFF, 8 #AEB9FF, 9 #E4E8FF;
-}
-@font-palette-values --nabla-fersken {
-	font-family: "Nabla";
-	override-colors: 0 #FFB38A, 1 #B9553A, 2 #E8875F, 3 #DD7B55, 4 #FFB38A, 5 #FFC99A, 6 #FFB38A, 7 #FFC99A, 8 #FFDFA3, 9 #FFEDBF;
-}
-@font-palette-values --nabla-natt {
-	font-family: "Nabla";
-	override-colors: 0 #8FA0FF, 1 #3A46A8, 2 #5F6FDB, 3 #5867D0, 4 #8FA0FF, 5 #B5C1FF, 6 #8FA0FF, 7 #B5C1FF, 8 #D6DDFF, 9 #F2F4FF;
-}
-
-/* ===== Stil: Nabla =====
-   Nabla ligger på siden selv, ikke via Google Fonts, i to filer:
-   nabla.woff2 (COLRv1: Chrome, Firefox, Edge, Brave på PC/Mac/Android) og
-   nabla-svg.woff2 (SVG: Safari og alle nettlesere på iPhone/iPad). Med SVG-versjonen får man de
-   originale fargene, men ikke dybde-animasjonen eller de blå fargene. */
-@font-face {
-	font-family: "Nabla";
-	/* Nettlesere som kan COLRv1, tar første fil. Andre (iPhone/Safari) tar SVG-fila. */
-	src: url("fonts/nabla.woff2") format("woff2") tech(color-COLRv1),
-	     url("fonts/nabla-svg.woff2") format("woff2") tech(color-SVG),
-	     url("fonts/nabla-svg.woff2") format("woff2");
-	font-display: swap;
-}
-
-/* Nabla har ferdige 3D-blokkbokstaver. Den er laget for store titler,
-   så vi bruker den på navnet og lenkene, og beholder Lexend Deca i brødteksten. */
-[data-stil="nabla"] #logo {
-	font-family: "Nabla", system-ui;
+/* ===== Stil: Glitch =====
+   Rubik Glitch er ensfarget, så den virker på alle enheter, og fargen følger lenkefargen i hvert tema.
+   Brukes på navnet og lenkene; brødteksten er Lexend Deca. */
+[data-stil="glitch"] #logo {
+	font-family: "Rubik Glitch", system-ui;
 	font-weight: 400;
 	/* Navnet er ca. dobbelt så stort som brødteksten */
 	font-size: clamp(2.5rem, min(5.6vw, 9vh), 10rem);
 	line-height: 1.1;
 }
-[data-stil="nabla"] #logo a {
-	text-decoration: none;
-	font-weight: 400;
-}
-
-/* Nabla også på lenkene i teksten */
-[data-stil="nabla"] .content p a {
-	font-family: "Nabla", system-ui;
+[data-stil="glitch"] #logo a,
+[data-stil="glitch"] .content p a {
+	font-family: "Rubik Glitch", system-ui;
 	font-weight: 400;
 	text-decoration: none;
 }
-/* Nabla har ikke vekt, men dybde (EDPT). Ved hover blir bokstavene dypere og "tyngre" */
-[data-stil="nabla"] .content p a,
-[data-stil="nabla"] #logo a {
-	font-variation-settings: "EDPT" 60;
-	transition: font-variation-settings 0.3s ease;
+[data-stil="glitch"] #logo a:hover,
+[data-stil="glitch"] .content p a:hover {
+	/* Lenkeeffekt: lenken rister som en glitch ved hover */
+	animation: glitch-rist 0.33s steps(2, end) 3; /* rister i ca. ett sekund, så står den i ro */
 }
-[data-stil="nabla"] .content p a:hover,
-[data-stil="nabla"] #logo a:hover {
-	font-weight: 400;
-	font-variation-settings: "EDPT" 200;
+[data-stil="glitch"] #logo a,
+[data-stil="glitch"] .content p a {
+	/* position: relative lar lenken flytte seg uten å påvirke linjeskift */
+	position: relative;
 }
-
-[data-stil="nabla"][data-tema="lys"] #logo a,
-[data-stil="nabla"][data-tema="lys"] .content p a {
-	font-palette: --nabla-bla;
+@keyframes glitch-rist {
+	0%   { left: 0;      top: 0; }
+	20%  { left: -2px;   top: 1px; }
+	40%  { left: 2px;    top: -1px; }
+	60%  { left: -1px;   top: -1px; }
+	80%  { left: 1px;    top: 1px; }
+	100% { left: 0;      top: 0; }
 }
-[data-stil="nabla"][data-tema="skumring"] #logo a,
-[data-stil="nabla"][data-tema="skumring"] .content p a {
-	font-palette: --nabla-fersken;
-}
-[data-stil="nabla"][data-tema="mork"] #logo a,
-[data-stil="nabla"][data-tema="mork"] .content p a {
-	font-palette: --nabla-natt;
+@media (prefers-reduced-motion: reduce) {
+	[data-stil="glitch"] #logo a:hover,
+	[data-stil="glitch"] .content p a:hover {
+		animation: none;
+		text-decoration: underline;
+	}
 }
 
 /* Knappene og menyen øverst skal alltid ligge over teksten */
@@ -353,9 +318,13 @@ body {
 	z-index: 10;
 }
 
-/* Nabla-navnet på mobil (må stå etter Nabla-reglene over) */
+/* Glitch-navnet på mobil (må stå etter Glitch-reglene over) */
 @media (max-width: 767px) {
-	[data-stil="nabla"] #logo {
+	[data-stil="glitch"] #logo {
 		font-size: clamp(2.5rem, 12vw, 5rem);
+	}
+	/* Glitch er litt bredere enn Lexend; litt mindre lenker så alt får plass over folden */
+	[data-stil="glitch"] .content p a {
+		font-size: 0.9em;
 	}
 }
