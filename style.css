@@ -119,7 +119,8 @@ body {
 	/* Litt større treffområde rundt hvert ord, så sirkelen visker mer enn bare midtpunktet */
 	padding: 0.4em 0.15em;
 	margin: -0.4em -0.15em;
-	display: inline-block;
+	/* inline (ikke inline-block), så komma og punktum holder seg sammen med ordet foran ved linjeskift */
+	display: inline;
 }
 
 /* Ordet viskes bort litt for hvert strøk med pekeren.
