@@ -68,8 +68,12 @@ a:hover{
 	margin: 8%;
 }
 
+/* Tekststørrelsen følger skjermen: den vokser med både bredde og høyde,
+   så teksten fyller store flater uten å bli for stor på brede, lave skjermer.
+   Minst 1rem (16 px), maks 7rem (112 px). */
+.content,
 h1, .SoMe, p {
-	font-size: 1rem;
+	font-size: clamp(1rem, calc(0.5rem + min(3.6vw, 5.8vh)), 7rem);
 	line-height: 1.6;
 }
 
@@ -81,8 +85,7 @@ h1, .SoMe, p {
 	}
 
 	h1, .SoMe, p {
-	font-size: 1.625rem;
-	margin-bottom: 2.5rem;
+	margin-bottom: 0.9em;
 	}
  }
 
@@ -90,12 +93,7 @@ h1, .SoMe, p {
 	.content {
 	/* Spalten måles i tegn ("ch") i samme størrelse som teksten.
 	   60ch i Lexend Deca gir ca. 65 tegn per linje, og stopper der også på ultrawide skjermer */
-	font-size: 3.5rem;
 	max-width: 60ch;
-	}
-
-	h1, .SoMe, p {
-	font-size: 3.5rem;
 	}
 }
 
@@ -190,26 +188,6 @@ body {
 	outline-offset: 2px;
 }
 
-/* ===== Stil: Nabla =====
-   Nabla er en fargefont med ferdige 3D-blokkbokstaver. Den er laget for store titler,
-   så vi bruker den på navnet og lenkene, og beholder Lexend Deca i brødteksten. */
-[data-stil="nabla"] #logo {
-	font-family: "Nabla", system-ui;
-	font-weight: 400;
-	font-size: 3rem;
-	line-height: 1.1;
-}
-[data-stil="nabla"] #logo a {
-	text-decoration: none;
-	font-weight: 400;
-}
-@media (min-width: 768px) {
-	[data-stil="nabla"] #logo { font-size: 5rem; }
-}
-@media (min-width: 1200px) {
-	[data-stil="nabla"] #logo { font-size: 8rem; }
-}
-
 /* Temavelger (pensel), til venstre for språkvalget */
 .stil-velger {
 	position: fixed;
@@ -275,6 +253,37 @@ body {
 	outline-offset: 2px;
 }
 
+/* Nabla i lys modus: fontens innebygde blå palett (nr. 2) */
+@font-palette-values --nabla-bla {
+	font-family: "Nabla";
+	base-palette: 2;
+}
+
+/* ===== Stil: Nabla =====
+   Nabla ligger på siden selv (fonts/nabla.woff2), ikke via Google Fonts.
+   Fila har to fargeversjoner: COLRv1 (Chrome, Firefox, Edge, Brave på PC/Mac/Android)
+   og SVG (Safari og alle nettlesere på iPhone/iPad). Med SVG-versjonen får man de
+   originale fargene, men ikke dybde-animasjonen eller den blå paletten. */
+@font-face {
+	font-family: "Nabla";
+	src: url("fonts/nabla.woff2") format("woff2");
+	font-display: swap;
+}
+
+/* Nabla har ferdige 3D-blokkbokstaver. Den er laget for store titler,
+   så vi bruker den på navnet og lenkene, og beholder Lexend Deca i brødteksten. */
+[data-stil="nabla"] #logo {
+	font-family: "Nabla", system-ui;
+	font-weight: 400;
+	/* Navnet er ca. dobbelt så stort som brødteksten */
+	font-size: clamp(2.5rem, calc(1rem + min(7.5vw, 12vh)), 14rem);
+	line-height: 1.1;
+}
+[data-stil="nabla"] #logo a {
+	text-decoration: none;
+	font-weight: 400;
+}
+
 /* Nabla også på lenkene i teksten */
 [data-stil="nabla"] .content p a {
 	font-family: "Nabla", system-ui;
@@ -293,12 +302,6 @@ body {
 	font-variation-settings: "EDPT" 200;
 }
 
-/* Nabla i lys modus: alle fargene i fonten byttes ut med nyanser av den opprinnelige blåfargen (#102BFB).
-   Tallene er plassene i fontens fargepalett; fargene kan byttes fritt. */
-@font-palette-values --nabla-bla {
-	font-family: "Nabla";
-	override-colors: 0 #0A1A99, 1 #102BFB, 2 #5A6CFF, 3 #C9D0FF, 4 #0D22C8, 5 #8FA0FF, 6 #07126B, 7 #3349FC, 8 #AEB9FF, 9 #1B35FF, 10 #E4E8FF, 11 #0B1DB0;
-}
 [data-stil="nabla"][data-tema="lys"] #logo a,
 [data-stil="nabla"][data-tema="lys"] .content p a {
 	font-palette: --nabla-bla;
