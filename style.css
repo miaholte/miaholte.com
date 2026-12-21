@@ -1,17 +1,65 @@
+/* Himmelfargene kan gli over i hverandre fordi de er registrert som farger */
+@property --himmel-topp { syntax: '<color>'; inherits: true; initial-value: #C4DCEB; }
+@property --himmel-bunn { syntax: '<color>'; inherits: true; initial-value: #EEF0EA; }
+@property --himmel-horisont { syntax: '<color>'; inherits: true; initial-value: #F7E9D2; }
+
+/* Farger for lys modus, skumring og mørk modus */
+:root {
+	--bakgrunn: #EEEEED;
+	/* Dag: ren, lys blågrå bakgrunn uten gradient
+	   (tidligere forsøk – disig: #C4DCEB/#EEF0EA/#F7E9D2, vinterhimmel: #6FB3E8/#E6F2FA/#FFE3B8,
+	   sommerdag: #A7CBE3/#F4EEE4/#FFC9A0) */
+	--himmel-topp: #EAECEE;
+	--himmel-bunn: #EAECEE;
+	--himmel-horisont: #EAECEE;
+	--tekst: #14204A;
+	--lenke: #102BFB;
+	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23102BFB' fill-opacity='0.12' stroke='%23102BFB' stroke-width='2'/%3E%3C/svg%3E");
+}
+[data-tema="mork"] {
+	--bakgrunn: #020138;
+	/* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
+	--himmel-topp: #020138;
+	--himmel-bunn: #0E1650;
+	--himmel-horisont: #4A0F2B;
+	--tekst: #EEEEED;
+	--lenke: #8FA0FF;
+	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%238FA0FF' fill-opacity='0.15' stroke='%238FA0FF' stroke-width='2'/%3E%3C/svg%3E");
+}
+[data-tema="skumring"] {
+	--bakgrunn: #3B2A5C;
+	--himmel-topp: #2E2150;
+	--himmel-bunn: #7A4A6E;
+	/* Soloppgang/solnedgang: rosa og fersken nede ved horisonten */
+	--himmel-horisont: #E89A86;
+	--tekst: #F3E9DC;
+	--lenke: #FFB38A;
+	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
+}
+
 body {
-	background: #EEEEED;
-	font-family: "Anonymous Pro", "anonymous-pro-1","anonymous-pro-2", monospace;
+	/* Himmel: mørkere øverst, lysere mot horisonten */
+	background: var(--bakgrunn) linear-gradient(to bottom, var(--himmel-topp) 0%, var(--himmel-bunn) 70%, var(--himmel-horisont) 100%) fixed;
+	min-height: 100vh;
+	transition: --himmel-topp 2s ease, --himmel-bunn 2s ease, --himmel-horisont 2s ease, background-color 2s ease, color 2s ease;
+	/* font-family: "Anonymous Pro", "anonymous-pro-1","anonymous-pro-2", monospace; */
+	/* font-family: "Source Serif 4", Georgia, serif; */
+	font-family: "Lexend Deca", system-ui, sans-serif;
 	font-size: 100%;
-	font-weight: 700;
-	color: #111;
-	-webkit-animation: random 16s infinite;
-	animation: random 16s infinite;
+	font-weight: 400;
+	color: var(--tekst);
 }
 a, a:visited{
-	color: #102BFB;
+	color: var(--lenke);
+}
+/* Lenkene blir fete ved hover, fargen er den samme */
+a {
+	text-decoration-color: var(--lenke);
+	transition: font-weight 0.3s ease;
 }
 a:hover{
 	text-decoration: none;
+	font-weight: 800;
 }
 /*@keyframes  random {
 	80% { background-color: #EEEEED; color: #111; }
@@ -21,12 +69,6 @@ a:hover{
     33% { background-color: hsl(359, 69, 81); color: hsl(359, 69, 20); }
 }*/
 
-@keyframes  random {
-	40% { background-color: #EEEEED; color:#111;}
-    60% { background-color: #020138; color:#020138;}
-	85% { background-color: #020138; color:#020138;}
-	100% { background-color: #EEEEED; color:#111;}
-}
 
 .container {
 	margin: 0 auto;
@@ -56,6 +98,221 @@ h1, .SoMe, p {
 
 @media (min-width: 1200px) {
 	.content {
-	max-width: 50rem;
+	/* Spalten måles i tegn ("ch") i samme størrelse som teksten.
+	   60ch i Lexend Deca gir ca. 65 tegn per linje, og stopper der også på ultrawide skjermer */
+	font-size: 3.5rem;
+	max-width: 60ch;
 	}
+
+	h1, .SoMe, p {
+	font-size: 3.5rem;
+	}
+}
+
+/* Visk bort vanlig tekst med musepekeren – lenkene blir stående */
+/* Stor sirkel som musepeker, så det er lett å se hvor man visker (hotspot i midten) */
+body {
+	cursor: var(--peker) 24 24, auto;
+}
+
+.visk {
+	/* Litt større treffområde rundt hvert ord, så sirkelen visker mer enn bare midtpunktet */
+	padding: 0.4em 0.15em;
+	margin: -0.4em -0.15em;
+	display: inline-block;
+}
+
+/* Ordet viskes bort litt for hvert strøk med pekeren.
+   --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
+.visk {
+	--igjen: 1;
+	opacity: var(--igjen);
+	filter: blur(calc((1 - var(--igjen)) * 5px));
+	transition: opacity 0.25s ease-out, filter 0.25s ease-out;
+}
+
+/* For de som har slått av bevegelse: ingen uskarphet eller glidende overgang */
+@media (prefers-reduced-motion: reduce) {
+	.visk {
+		transition: none;
+		filter: none;
+	}
+}
+
+/* Mørk modus-bryter øverst til høyre */
+.tema-bryter {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--tekst);
+	cursor: pointer;
+}
+.tema-bryter:hover {
+	color: var(--lenke);
+}
+.tema-bryter:focus-visible {
+	outline: 2px solid var(--lenke);
+	outline-offset: 2px;
+}
+/* Ikonet snus i mørk modus */
+[data-tema="skumring"] .tema-bryter svg {
+	transform: rotate(90deg);
+}
+[data-tema="mork"] .tema-bryter svg {
+	transform: rotate(180deg);
+}
+.tema-bryter svg {
+	transition: transform 0.3s ease;
+}
+
+/* Språkvalg, til venstre for mørk modus-bryteren */
+.sprak-bryter {
+	position: fixed;
+	top: 1rem;
+	right: calc(1rem + 52px);
+	min-width: 44px;
+	height: 44px;
+	padding: 0 0.5rem;
+	border: 0;
+	background: transparent;
+	color: var(--tekst);
+	font: inherit;
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	cursor: pointer;
+}
+.sprak-bryter:hover {
+	color: var(--lenke);
+}
+.sprak-bryter:focus-visible {
+	outline: 2px solid var(--lenke);
+	outline-offset: 2px;
+}
+
+/* ===== Stil: Nabla =====
+   Nabla er en fargefont med ferdige 3D-blokkbokstaver. Den er laget for store titler,
+   så vi bruker den bare på navnet, og beholder Lexend Deca i brødteksten. */
+[data-stil="nabla"] #logo {
+	font-family: "Nabla", system-ui;
+	font-weight: 400;
+	font-size: 3rem;
+	line-height: 1.1;
+}
+[data-stil="nabla"] #logo a {
+	/* Fargefonten har egne farger, så lenkefarge og gradient slås av her */
+	background: none;
+	-webkit-text-fill-color: currentColor;
+	text-decoration: none;
+	font-weight: 400;
+}
+@media (min-width: 768px) {
+	[data-stil="nabla"] #logo { font-size: 5rem; }
+}
+@media (min-width: 1200px) {
+	[data-stil="nabla"] #logo { font-size: 8rem; }
+}
+
+/* Temavelger (pensel), til venstre for språkvalget */
+.stil-velger {
+	position: fixed;
+	top: 1rem;
+	right: calc(1rem + 104px);
+}
+.stil-knapp {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--tekst);
+	cursor: pointer;
+}
+.stil-knapp:hover,
+.stil-knapp[aria-expanded="true"] {
+	color: var(--lenke);
+}
+.stil-meny {
+	position: absolute;
+	top: 48px;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	min-width: 10rem;
+	padding: 0.25rem;
+	background: var(--bakgrunn);
+	border: 1px solid color-mix(in srgb, var(--tekst) 20%, transparent);
+	border-radius: 8px;
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+}
+.stil-meny[hidden] {
+	display: none;
+}
+.stil-meny button {
+	min-height: 44px;
+	padding: 0 0.75rem;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--tekst);
+	font: inherit;
+	font-size: 1rem;
+	text-align: left;
+	cursor: pointer;
+}
+.stil-meny button:hover {
+	background: color-mix(in srgb, var(--tekst) 8%, transparent);
+}
+.stil-meny button[aria-pressed="true"] {
+	color: var(--lenke);
+	font-weight: 600;
+}
+.stil-meny button[aria-pressed="true"]::after {
+	content: " ✓";
+}
+.stil-knapp:focus-visible,
+.stil-meny button:focus-visible {
+	outline: 2px solid var(--lenke);
+	outline-offset: 2px;
+}
+
+/* Nabla også på lenkene i teksten */
+[data-stil="nabla"] .content p a {
+	font-family: "Nabla", system-ui;
+	font-weight: 400;
+	text-decoration: none;
+	/* Fargefonten har egne farger */
+	-webkit-text-fill-color: currentColor;
+}
+/* Nabla har ikke vekt, men dybde (EDPT). Ved hover blir bokstavene dypere og "tyngre" */
+[data-stil="nabla"] .content p a,
+[data-stil="nabla"] #logo a {
+	font-variation-settings: "EDPT" 60;
+	transition: font-variation-settings 0.3s ease;
+}
+[data-stil="nabla"] .content p a:hover,
+[data-stil="nabla"] #logo a:hover {
+	font-weight: 400;
+	font-variation-settings: "EDPT" 200;
+}
+
+/* Nabla i lys modus: alle fargene i fonten byttes ut med nyanser av den opprinnelige blåfargen (#102BFB).
+   Tallene er plassene i fontens fargepalett; fargene kan byttes fritt. */
+@font-palette-values --nabla-bla {
+	font-family: "Nabla";
+	override-colors: 0 #0A1A99, 1 #102BFB, 2 #5A6CFF, 3 #C9D0FF, 4 #0D22C8, 5 #8FA0FF, 6 #07126B, 7 #3349FC, 8 #AEB9FF, 9 #1B35FF, 10 #E4E8FF, 11 #0B1DB0;
+}
+[data-stil="nabla"][data-tema="lys"] #logo a,
+[data-stil="nabla"][data-tema="lys"] .content p a {
+	font-palette: --nabla-bla;
 }
