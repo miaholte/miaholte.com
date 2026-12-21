@@ -1,12 +1,17 @@
-/* Himmelfargene kan gli over i hverandre fordi de er registrert som farger */
+/* =========================================================
+   miaholte.com
+   ========================================================= */
+
+/* ---------- Farger: dag, skumring og natt ---------- */
+
+/* Himmelfargene er registrert som farger, så de kan gli over i hverandre */
 @property --himmel-topp { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
 @property --himmel-bunn { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
 @property --himmel-horisont { syntax: '<color>'; inherits: true; initial-value: #EAECEE; }
 
-/* Farger for lys modus, skumring og mørk modus */
+/* Dag: ren, lys blågrå bakgrunn */
 :root {
 	--bakgrunn: #EEEEED;
-	/* Dag: ren, lys blågrå bakgrunn uten gradient */
 	--himmel-topp: #EAECEE;
 	--himmel-bunn: #EAECEE;
 	--himmel-horisont: #EAECEE;
@@ -14,9 +19,9 @@
 	--lenke: #102BFB;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23102BFB' fill-opacity='0.12' stroke='%23102BFB' stroke-width='2'/%3E%3C/svg%3E");
 }
+/* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
 [data-tema="mork"] {
 	--bakgrunn: #020138;
-	/* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
 	--himmel-topp: #020138;
 	--himmel-bunn: #0E1650;
 	--himmel-horisont: #4A0F2B;
@@ -24,38 +29,66 @@
 	--lenke: #8FA0FF;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%238FA0FF' fill-opacity='0.15' stroke='%238FA0FF' stroke-width='2'/%3E%3C/svg%3E");
 }
+/* Skumring: lilla himmel med varm rustrød horisont (mørk nok til god kontrast, WCAG AA) */
 [data-tema="skumring"] {
 	--bakgrunn: #3B2A5C;
 	--himmel-topp: #2E2150;
 	--himmel-bunn: #6A3E62;
-	/* Soloppgang/solnedgang: varm rustrød nede ved horisonten
-	   (mørk nok til at lys tekst og lenker har god kontrast, WCAG AA) */
 	--himmel-horisont: #7F3B33;
 	--tekst: #F3E9DC;
 	--lenke: #FFB38A;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
 }
 
+/* ---------- Grunnoppsett ---------- */
+
 body {
 	/* Himmel: mørkere øverst, lysere mot horisonten */
 	background: var(--bakgrunn) linear-gradient(to bottom, var(--himmel-topp) 0%, var(--himmel-bunn) 70%, var(--himmel-horisont) 100%) fixed;
 	min-height: 100vh;
 	transition: --himmel-topp 2s ease, --himmel-bunn 2s ease, --himmel-horisont 2s ease, background-color 2s ease, color 2s ease;
-	font-family: "Lexend Deca", system-ui, sans-serif;
+	font-family: "Jersey 20", system-ui, sans-serif;
 	font-size: 100%;
 	font-weight: 400;
 	color: var(--tekst);
+	/* Stor sirkel som musepeker, så det er lett å se hvor man visker (hotspot i midten) */
+	cursor: var(--peker) 24 24, auto;
 }
-a, a:visited{
+
+/* Lenker: understrek som forsvinner ved hover */
+a,
+a:visited {
 	color: var(--lenke);
-}
-/* Lenkeeffekt (standard): understrek som forsvinner ved hover */
-a {
 	text-decoration-color: var(--lenke);
 }
-a:hover{
+a:hover {
 	text-decoration: none;
 }
+
+/* ---------- Typografi (Jersey) ----------
+   Brødtekst i Jersey 20 (helfylt), navn og lenker i Jersey 20 Charted (rutete) – samme piksel-rutenett.
+   Størrelsene følger skjermen (bredde og høyde), tilpasset så alt holder seg over folden. */
+.content,
+.content p,
+.SoMe {
+	font-size: clamp(1rem, min(2.9vw, 4.6vh), 5rem);
+}
+.content p,
+.content .SoMe {
+	line-height: 1.35;
+}
+.content h1,
+.content a {
+	font-family: "Jersey 20 Charted", system-ui;
+	font-weight: 400;
+}
+#logo {
+	font-size: clamp(2rem, min(4.4vw, 7vh), 8rem);
+	line-height: 1.3;
+}
+
+/* ---------- Layout ---------- */
+
 .container {
 	margin: 0 auto;
 	/* Plass til knappene øverst til høyre, så de ikke dekker navnet (bare på smale skjermer) */
@@ -64,34 +97,50 @@ a:hover{
 .content {
 	width: 75%;
 	margin: 8%;
-}
-
-/* Tekststørrelsen følger skjermen (bredde og høyde), men er tilpasset så alt innholdet
-   får plass uten å scrolle på desktop. Minst 1rem (16 px), maks 5rem (80 px). */
-.content,
-h1, .SoMe, p {
-	font-size: clamp(1rem, min(2.9vw, 4.7vh), 5rem);
 	line-height: 1.6;
 }
 
-/*media queries*/
+/* Portrett som polaroidbilde, litt rotert */
+.polaroid {
+	float: left;
+	width: clamp(90px, 13vw, 200px);
+	height: auto;
+	padding: clamp(6px, 1.1vw, 16px) clamp(6px, 1.1vw, 16px) clamp(22px, 4vw, 56px);
+	background: #FFFFFF;
+	box-sizing: content-box;
+	box-shadow: 0 0.4em 1.2em rgb(0 0 0 / 0.25);
+	/* Rotasjonen får hjørnet oppe til venstre til å stikke ut;
+	   flyttes litt til høyre så kanten står optisk på linje med navnet */
+	transform: translateX(0.5em) rotate(-4deg);
+}
 
-/* Mobil: større tekst som fyller bredden, men alt holder seg over folden */
+/* Mobil: teksten flyter rundt bildet, og fyller bredden */
 @media (max-width: 767px) {
 	.content {
 		width: auto;
 		margin: 1.25rem;
 	}
 	.content,
-	h1, .SoMe, p {
-		font-size: clamp(1.25rem, 6vw, 2.5rem);
-		line-height: 1.45;
+	.content p,
+	.SoMe {
+		font-size: clamp(1rem, 5.8vw, 2.2rem);
 	}
-	h1, .SoMe, p {
+	#logo {
+		font-size: clamp(1.75rem, 9vw, 4rem);
+	}
+	h1,
+	.SoMe,
+	p {
 		margin: 0 0 0.75em;
+	}
+	.polaroid {
+		width: 20vw;
+		/* + 0.5em veier opp for at bildet er flyttet litt til høyre */
+		margin: 0.2em calc(1.25em + 0.5em) 0.9em 0;
 	}
 }
 
+/* Nettbrett og opp: to spalter – bildet til venstre, teksten i egen spalte */
 @media (min-width: 768px) {
 	.container {
 		padding-top: 0;
@@ -99,28 +148,40 @@ h1, .SoMe, p {
 	.content {
 		/* Luft over og under, målt i skjermhøyde, så innholdet holder seg over folden */
 		margin: max(4.5rem, 8vh) auto;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: clamp(2rem, 5vw, 6rem);
+		align-items: start;
 	}
-
-	h1, .SoMe, p {
-	margin-bottom: 0.9em;
+	h1,
+	.SoMe,
+	p {
+		margin-bottom: 0.9em;
 	}
- }
+	#logo {
+		grid-column: 1 / -1;
+		margin-top: 0; /* marger slås ikke sammen i grid */
+	}
+	.polaroid {
+		float: none;
+		grid-column: 1;
+		margin: 0.4em 0 0;
+	}
+	.sprak {
+		grid-column: 2;
+	}
+}
 
+/* Store skjermer: spalten måles i tegn ("ch") i tekststørrelsen, så linjene ikke blir for lange */
 @media (min-width: 1200px) {
 	.content {
-	/* Spalten måles i tegn ("ch") i samme størrelse som teksten.
-	   60ch i Lexend Deca gir ca. 65 tegn per linje, og stopper der også på ultrawide skjermer */
-	max-width: 60ch;
+		max-width: 60ch;
 	}
 }
 
-/* Stor sirkel som musepeker, så det er lett å se hvor man visker (hotspot i midten) */
-body {
-	cursor: var(--peker) 24 24, auto;
-}
-
-/* Visk bort vanlig tekst med musepekeren – lenkene blir stående.
-   Ordet viskes bort litt for hvert strøk. --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
+/* ---------- Viskeeffekt ----------
+   Vanlig tekst viskes bort med musepekeren; lenkene blir stående.
+   --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
 .visk {
 	/* Litt større treffområde rundt hvert ord, så sirkelen visker mer enn bare midtpunktet */
 	padding: 0.4em 0.15em;
@@ -133,97 +194,77 @@ body {
 	transition: opacity 0.25s ease-out, filter 0.25s ease-out;
 }
 
-/* For de som har slått av bevegelse: ingen uskarphet eller glidende overgang */
-@media (prefers-reduced-motion: reduce) {
-	.visk {
-		transition: none;
-		filter: none;
-	}
-	body,
-	.tema-bryter svg {
-		transition: none;
-	}
-}
+/* ---------- Knapper øverst til høyre ---------- */
 
-/* Mørk modus-bryter øverst til høyre */
-.tema-bryter {
+.tema-bryter,
+.sprak-bryter,
+.stil-velger {
 	position: fixed;
 	top: 1rem;
-	right: 1rem;
-	width: 44px;
+	/* Alltid over teksten */
+	z-index: 10;
+}
+.tema-bryter,
+.sprak-bryter,
+.stil-knapp {
 	height: 44px;
-	display: grid;
-	place-items: center;
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
 	background: transparent;
 	color: var(--tekst);
 	cursor: pointer;
 }
-.tema-bryter:hover {
+.tema-bryter:hover,
+.sprak-bryter:hover,
+.stil-knapp:hover,
+.stil-knapp[aria-expanded="true"] {
 	color: var(--lenke);
 }
-.tema-bryter:focus-visible {
+.tema-bryter:focus-visible,
+.sprak-bryter:focus-visible,
+.stil-knapp:focus-visible,
+.stil-meny button:focus-visible {
 	outline: 2px solid var(--lenke);
 	outline-offset: 2px;
 }
-/* Ikonet snus i mørk modus */
+
+/* Mørk modus-bryter */
+.tema-bryter {
+	right: 1rem;
+	width: 44px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+}
+/* Ikonet snus: på skrå i skumring, helt rundt i mørk modus */
+.tema-bryter svg {
+	transition: transform 0.3s ease;
+}
 [data-tema="skumring"] .tema-bryter svg {
 	transform: rotate(90deg);
 }
 [data-tema="mork"] .tema-bryter svg {
 	transform: rotate(180deg);
 }
-.tema-bryter svg {
-	transition: transform 0.3s ease;
-}
 
-/* Språkvalg, til venstre for mørk modus-bryteren */
+/* Språkvalg */
 .sprak-bryter {
-	position: fixed;
-	top: 1rem;
 	right: calc(1rem + 52px);
 	min-width: 44px;
-	height: 44px;
 	padding: 0 0.5rem;
-	border: 0;
-	background: transparent;
-	color: var(--tekst);
 	font: inherit;
 	font-size: 1rem;
-	font-weight: 600;
 	letter-spacing: 0.05em;
-	cursor: pointer;
-}
-.sprak-bryter:hover {
-	color: var(--lenke);
-}
-.sprak-bryter:focus-visible {
-	outline: 2px solid var(--lenke);
-	outline-offset: 2px;
 }
 
-/* Temavelger (pensel), til venstre for språkvalget */
+/* Temavelger (pensel) – skjult i HTML inntil de andre stilene er designet */
 .stil-velger {
-	position: fixed;
-	top: 1rem;
 	right: calc(1rem + 104px);
 }
 .stil-knapp {
 	width: 44px;
-	height: 44px;
 	display: grid;
 	place-items: center;
-	padding: 0;
-	border: 0;
-	background: transparent;
-	color: var(--tekst);
-	cursor: pointer;
-}
-.stil-knapp:hover,
-.stil-knapp[aria-expanded="true"] {
-	color: var(--lenke);
 }
 .stil-meny {
 	position: absolute;
@@ -258,73 +299,62 @@ body {
 }
 .stil-meny button[aria-pressed="true"] {
 	color: var(--lenke);
-	font-weight: 600;
 }
 .stil-meny button[aria-pressed="true"]::after {
-	content: " ✓" / "";
-}
-.stil-knapp:focus-visible,
-.stil-meny button:focus-visible {
-	outline: 2px solid var(--lenke);
-	outline-offset: 2px;
+	content: " ✓" / ""; /* haken leses ikke opp */
 }
 
-/* ===== Stil: Glitch =====
-   Rubik Glitch er ensfarget, så den virker på alle enheter, og fargen følger lenkefargen i hvert tema.
-   Brukes på navnet og lenkene; brødteksten er Lexend Deca. */
+/* ---------- Stil: Glitch (ikke i bruk nå) ----------
+   Rubik Glitch på navnet og lenkene. Ensfarget, så den virker overalt; fargen følger lenkefargen. */
 [data-stil="glitch"] #logo {
 	font-family: "Rubik Glitch", system-ui;
-	font-weight: 400;
-	/* Navnet er ca. dobbelt så stort som brødteksten */
 	font-size: clamp(2.5rem, min(5.6vw, 9vh), 10rem);
 	line-height: 1.1;
 }
 [data-stil="glitch"] #logo a,
 [data-stil="glitch"] .content p a {
 	font-family: "Rubik Glitch", system-ui;
-	font-weight: 400;
 	text-decoration: none;
-}
-[data-stil="glitch"] #logo a:hover,
-[data-stil="glitch"] .content p a:hover {
-	/* Lenkeeffekt: lenken rister som en glitch ved hover */
-	animation: glitch-rist 0.33s steps(2, end) 3; /* rister i ca. ett sekund, så står den i ro */
-}
-[data-stil="glitch"] #logo a,
-[data-stil="glitch"] .content p a {
-	/* position: relative lar lenken flytte seg uten å påvirke linjeskift */
+	/* position: relative lar lenken riste uten å påvirke linjeskift */
 	position: relative;
 }
+/* Lenkeeffekt: lenken rister i ca. ett sekund ved hover, så står den i ro */
+[data-stil="glitch"] #logo a:hover,
+[data-stil="glitch"] .content p a:hover {
+	animation: glitch-rist 0.33s steps(2, end) 3;
+}
 @keyframes glitch-rist {
-	0%   { left: 0;      top: 0; }
-	20%  { left: -2px;   top: 1px; }
-	40%  { left: 2px;    top: -1px; }
-	60%  { left: -1px;   top: -1px; }
-	80%  { left: 1px;    top: 1px; }
-	100% { left: 0;      top: 0; }
+	0%   { left: 0;    top: 0; }
+	20%  { left: -2px; top: 1px; }
+	40%  { left: 2px;  top: -1px; }
+	60%  { left: -1px; top: -1px; }
+	80%  { left: 1px;  top: 1px; }
+	100% { left: 0;    top: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-	[data-stil="glitch"] #logo a:hover,
-	[data-stil="glitch"] .content p a:hover {
-		animation: none;
-		text-decoration: underline;
-	}
-}
-
-/* Knappene og menyen øverst skal alltid ligge over teksten */
-.stil-velger,
-.sprak-bryter,
-.tema-bryter {
-	z-index: 10;
-}
-
-/* Glitch-navnet på mobil (må stå etter Glitch-reglene over) */
 @media (max-width: 767px) {
 	[data-stil="glitch"] #logo {
 		font-size: clamp(2.5rem, 12vw, 5rem);
 	}
-	/* Glitch er litt bredere enn Lexend; litt mindre lenker så alt får plass over folden */
+	/* Glitch er bredere; litt mindre lenker så alt får plass over folden */
 	[data-stil="glitch"] .content p a {
 		font-size: 0.9em;
+	}
+}
+
+/* ---------- Redusert bevegelse ----------
+   For de som har slått av animasjoner: ingen uskarphet, glidende overganger eller risting */
+@media (prefers-reduced-motion: reduce) {
+	body,
+	.visk,
+	.tema-bryter svg {
+		transition: none;
+	}
+	.visk {
+		filter: none;
+	}
+	[data-stil="glitch"] #logo a:hover,
+	[data-stil="glitch"] .content p a:hover {
+		animation: none;
+		text-decoration: underline;
 	}
 }

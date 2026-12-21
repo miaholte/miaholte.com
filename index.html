@@ -5,7 +5,7 @@
   <meta name="description" content="Interaksjonsdesigner med lang erfaring">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Rubik+Glitch&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Jersey+20+Charted&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <title>Mia Holte - interaksjonsdesigner</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -41,15 +41,16 @@
 
 	// Stil: Glitch i helgene (fra fredag kl. 16 til søndag midnatt), ellers standard.
 	// Et valg i penselmenyen gjelder resten av besøket. Forhåndsvis med ?stil=glitch eller ?stil=standard
+	var HELG_GLITCH = false;     // slått av inntil videre; sett til true for Glitch i helgene
 	var HELG_START_FREDAG = 16; // klokkeslett fredag når helgestilen starter
 	function stilForKlokka() {
 		var n = new Date(), dag = n.getDay(); // 0 = søndag, 5 = fredag, 6 = lørdag
 		var helg = dag === 6 || dag === 0 || (dag === 5 && n.getHours() >= HELG_START_FREDAG);
-		return helg ? 'glitch' : '';
+		return (HELG_GLITCH && helg) ? 'glitch' : '';
 	}
 	function valgtStil() {
 		var iAdressen = new URLSearchParams(location.search).get('stil');
-		if (iAdressen === 'glitch') return 'glitch';
+		if (iAdressen === 'glitch') return iAdressen;
 		if (iAdressen === 'standard') return '';
 		var valgt = null;
 		try { valgt = sessionStorage.getItem('stil'); } catch (e) {}
@@ -66,7 +67,7 @@
 
 
 <body>
-	<div class="stil-velger">
+	<div class="stil-velger" hidden><!-- skjult til de andre stilene er designet -->
 		<button class="stil-knapp" type="button" aria-label="Velg stil" aria-expanded="false" aria-controls="stil-meny">
 			<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3 10.5 12.5"/><path d="M10.5 12.5c-2-.5-4 .5-4.5 2.5-.4 1.6-.9 3-3 4 3.5 1.5 7.5.5 8.5-2.5.6-1.6.4-3.2-1-4z" fill="currentColor"/></svg>
 		</button>
@@ -81,7 +82,8 @@
 	</button>
 	<div class="container">
 		<div class="content">
-		<h1 id="logo"><a href="/">Mia Holte</a></h1>
+		<h1 id="logo"><a href="/">mia holte</a></h1>
+		<img class="polaroid" src="mia.jpg" width="400" height="400" alt="AI bilde av Mia Holte">
 		<div lang="no" class="sprak">
 		<p class="lead">
 			Jeg er en interaksjonsdesigner fra Skien med 20 års erfaring, som for tiden jobber i <a href="https://www.swiftner.com/">Swiftner</a>.
@@ -141,8 +143,8 @@
 
 	// Språkvalg: norsk eller engelsk. Første gang følger vi nettleserens språk.
 	var TEKST = {
-		no: { tittel: 'Mia Holte - interaksjonsdesigner', bryter: 'EN', bryterLang: 'en', bryterNavn: 'EN – Switch to English', mork: 'Mørk modus', stil: 'Velg stil' },
-		en: { tittel: 'Mia Holte - interaction designer', bryter: 'NO', bryterLang: 'no', bryterNavn: 'NO – Bytt til norsk', mork: 'Dark mode', stil: 'Choose style' }
+		no: { tittel: 'Mia Holte - interaksjonsdesigner', bryter: 'EN', bryterLang: 'en', bryterNavn: 'EN – Switch to English', mork: 'Mørk modus', stil: 'Velg stil', bilde: 'AI bilde av Mia Holte' },
+		en: { tittel: 'Mia Holte - interaction designer', bryter: 'NO', bryterLang: 'no', bryterNavn: 'NO – Bytt til norsk', mork: 'Dark mode', stil: 'Choose style', bilde: 'AI image of Mia Holte' }
 	};
 	var sprakBryter = document.querySelector('.sprak-bryter');
 	function settSprak(sprak) {
@@ -156,6 +158,7 @@
 		sprakBryter.setAttribute('aria-label', TEKST[sprak].bryterNavn);
 		document.querySelector('.tema-bryter').setAttribute('aria-label', TEKST[sprak].mork);
 		document.querySelector('.stil-knapp').setAttribute('aria-label', TEKST[sprak].stil);
+		document.querySelector('.polaroid').alt = TEKST[sprak].bilde;
 	}
 	var lagretSprak = null;
 	try { lagretSprak = localStorage.getItem('sprak'); } catch (e) {}
