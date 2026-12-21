@@ -179,6 +179,24 @@ a:hover {
 	}
 }
 
+/* Liten lenke til klimaavtrykket (Website Carbon) nederst til høyre, med god avstand til teksten */
+.content p.klima {
+	position: fixed;
+	right: 0.5rem;
+	bottom: 0.4rem;
+	z-index: 10;
+	margin: 0;
+	font-size: 0.875rem;
+	line-height: 1.2;
+}
+/* Den rutete Charted-varianten blir uleselig så smått, så her brukes den helfylte */
+.content p.klima a {
+	font-family: "Jersey 20", system-ui;
+}
+.klima svg {
+	vertical-align: -0.12em;
+}
+
 /* ---------- Viskeeffekt ----------
    Vanlig tekst viskes bort med musepekeren; lenkene blir stående.
    --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
