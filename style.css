@@ -201,6 +201,20 @@ a:hover {
 	vertical-align: -0.12em;
 }
 
+/* ---------- Navnet: bølge ved hover ----------
+   Hver bokstav hopper opp etter tur, som en piksel-bølge */
+#logo .bokstav {
+	display: inline-block;
+	white-space: pre; /* behold mellomrommet mellom fornavn og etternavn */
+}
+#logo a:hover .bokstav {
+	animation: bolge 0.5s ease-in-out calc(var(--i) * 0.05s) 1;
+}
+@keyframes bolge {
+	0%, 100% { transform: translateY(0); }
+	40%      { transform: translateY(-0.25em); }
+}
+
 /* ---------- Viskeeffekt ----------
    Vanlig tekst viskes bort med musepekeren; lenkene blir stående.
    --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
@@ -370,6 +384,9 @@ a:hover {
 	.visk,
 	.tema-bryter svg {
 		transition: none;
+	}
+	#logo a:hover .bokstav {
+		animation: none;
 	}
 	.visk {
 		filter: none;
