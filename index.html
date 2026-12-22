@@ -7,7 +7,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Jersey+20+Charted&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <title>Mia Holte - interaksjonsdesigner</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -32,10 +32,15 @@
 		// For å forhåndsvise et tema: legg ?tema=lys, ?tema=skumring eller ?tema=mork bak adressen
 		var iAdressen = new URLSearchParams(location.search).get('tema');
 		if (iAdressen === 'lys' || iAdressen === 'skumring' || iAdressen === 'mork') return iAdressen;
-		// Et valg med bryteren gjelder bare dette besøket; neste gang styrer klokka igjen
-		var valgt = null;
-		try { valgt = sessionStorage.getItem('tema'); } catch (e) {}
-		return valgt || temaForKlokka();
+		// Et valg med bryteren gjelder til klokka går over i neste fase (f.eks. fra dag til skumring).
+		// Da tar klokka over igjen, så siden aldri blir hengende i et gammelt valg.
+		var klokka = temaForKlokka();
+		try {
+			var valgt = JSON.parse(sessionStorage.getItem('tema') || 'null');
+			if (valgt && valgt.fase === klokka) return valgt.tema;
+			sessionStorage.removeItem('tema');
+		} catch (e) {}
+		return klokka;
 	}
 	document.documentElement.dataset.tema = valgtTema();
 
@@ -236,18 +241,22 @@
 		var REKKEFOLGE = { lys: 'skumring', skumring: 'mork', mork: 'lys' };
 		var nytt = REKKEFOLGE[document.documentElement.dataset.tema] || 'lys';
 		document.documentElement.dataset.tema = nytt;
-		try { sessionStorage.setItem('tema', nytt); } catch (e) {}
+		try { sessionStorage.setItem('tema', JSON.stringify({ tema: nytt, fase: temaForKlokka() })); } catch (e) {}
 		// Fjern ?tema= fra adressen, så bryteren får bestemme
 		if (location.search) history.replaceState(null, '', location.pathname);
 		oppdaterBryter();
 	});
-	// Sjekk klokka hvert minutt, så siden skifter mens man er inne på den
-	setInterval(function () {
+	// Sjekk klokka hvert minutt, og når man kommer tilbake til fanen eller siden,
+	// så temaet alltid stemmer med klokka
+	function sjekkKlokka() {
 		document.documentElement.dataset.tema = valgtTema();
 		oppdaterBryter();
 		settStil(valgtStil());
 		oppdaterStilValg();
-	}, 60000);
+	}
+	setInterval(sjekkKlokka, 60000);
+	document.addEventListener('visibilitychange', function () { if (!document.hidden) sjekkKlokka(); });
+	window.addEventListener('pageshow', sjekkKlokka);
 	</script>
 
 </body>
