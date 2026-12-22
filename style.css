@@ -45,7 +45,6 @@
 body {
 	/* Himmel: mørkere øverst, lysere mot horisonten */
 	background: var(--bakgrunn) linear-gradient(to bottom, var(--himmel-topp) 0%, var(--himmel-bunn) 70%, var(--himmel-horisont) 100%) fixed;
-	min-height: 100vh;
 	transition: --himmel-topp 2s ease, --himmel-bunn 2s ease, --himmel-horisont 2s ease, background-color 2s ease, color 2s ease;
 	font-family: "Jersey 20", system-ui, sans-serif;
 	font-size: 100%;
@@ -151,8 +150,8 @@ a:hover {
 		padding-top: 0;
 	}
 	.content {
-		/* Luft over og under, målt i skjermhøyde, så innholdet holder seg over folden */
-		margin: max(4.5rem, 8vh) auto;
+		/* Luft over, målt i skjermhøyde; ingen luft under, så siden ikke blir høyere enn vinduet */
+		margin: max(4.5rem, 8vh) auto 0;
 		display: grid;
 		grid-template-columns: auto 1fr;
 		column-gap: clamp(2rem, 5vw, 6rem);
