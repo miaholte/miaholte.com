@@ -7,7 +7,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Jersey+20+Charted&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <title>Mia Holte - interaksjonsdesigner</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -162,6 +162,31 @@
 			p.replaceChild(frag, node);
 		});
 	});
+
+	// Pikselsnø i juleperioden (1. desember til 6. januar).
+	// Ren pynt: kan ikke klikkes på, og vises ikke for de som har slått av animasjoner.
+	(function () {
+		var n = new Date(), maned = n.getMonth(), dag = n.getDate();
+		var jul = maned === 11 || (maned === 0 && dag <= 6);
+		var test = new URLSearchParams(location.search).get('sno') === '1'; // ?sno=1 viser snø uansett dato
+		if (!(jul || test) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		var lag = document.createElement('div');
+		lag.className = 'sno';
+		lag.setAttribute('aria-hidden', 'true');
+		var ANTALL = 40;
+		for (var i = 0; i < ANTALL; i++) {
+			var f = document.createElement('span');
+			var storrelse = [3, 4, 6][Math.floor(Math.random() * 3)];
+			var tid = 9 + Math.random() * 12;
+			f.style.left = (Math.random() * 100) + 'vw';
+			f.style.width = f.style.height = storrelse + 'px';
+			f.style.animationDuration = tid + 's, ' + (3 + Math.random() * 3) + 's';
+			f.style.animationDelay = (-Math.random() * tid) + 's, ' + (-Math.random() * 3) + 's';
+			f.style.opacity = 0.5 + Math.random() * 0.5;
+			lag.appendChild(f);
+		}
+		document.body.appendChild(lag);
+	})();
 
 	// Siste aktivitet fra Mastodon og Pixelfed (fra data/aktivitet.json)
 	function datoTekst(iso) {

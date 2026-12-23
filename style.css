@@ -17,6 +17,8 @@
 	--himmel-horisont: #EAECEE;
 	--tekst: #14204A;
 	--lenke: #102BFB;
+	--lenke-hover: #B8321D; /* varm korallrød */
+	--sno: #B9C3F5; /* lys blå, så snøen synes mot den lyse bakgrunnen */
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23102BFB' fill-opacity='0.12' stroke='%23102BFB' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
@@ -27,6 +29,8 @@
 	--himmel-horisont: #4A0F2B;
 	--tekst: #EEEEED;
 	--lenke: #8FA0FF;
+	--lenke-hover: #FF7A66; /* lysere korallrød, så den synes mot mørk bakgrunn */
+	--sno: #FFFFFF;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%238FA0FF' fill-opacity='0.15' stroke='%238FA0FF' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Skumring: lilla himmel med varm rustrød horisont (mørk nok til god kontrast, WCAG AA) */
@@ -37,6 +41,8 @@
 	--himmel-horisont: #7F3B33;
 	--tekst: #F3E9DC;
 	--lenke: #FFB38A;
+	--lenke-hover: #FFA694; /* lys korallrød, lys nok til god kontrast mot skumringshimmelen */
+	--sno: #FFFFFF;
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
 }
 
@@ -61,9 +67,13 @@ a:visited {
 	color: var(--lenke);
 	text-decoration: none;
 }
+a {
+	transition: color 0.2s ease;
+}
 a:hover {
+	color: var(--lenke-hover);
 	text-decoration: underline;
-	text-decoration-color: var(--lenke);
+	text-decoration-color: var(--lenke-hover);
 	/* Tykkere og litt lavere understrek, så den skiller seg fra linjene i den rutete fonten */
 	text-decoration-thickness: max(3px, 0.1em);
 	text-underline-offset: 0.3em;
@@ -362,6 +372,31 @@ body:has(.aktivitet:not([hidden])) .container {
 	.bildegrid {
 		column-count: 2;
 	}
+}
+
+/* ---------- Pikselsnø (juleperioden) ---------- */
+.sno {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none; /* snøen er bare pynt, alt under kan klikkes */
+	z-index: 5; /* over innholdet, under knappene */
+}
+.sno span {
+	position: absolute;
+	top: -10px;
+	background: var(--sno, #FFFFFF);
+	animation-name: sno-fall, sno-vugg;
+	animation-timing-function: linear, ease-in-out;
+	animation-iteration-count: infinite, infinite;
+	animation-direction: normal, alternate;
+}
+@keyframes sno-fall {
+	to { top: 100vh; }
+}
+@keyframes sno-vugg {
+	from { transform: translateX(-12px); }
+	to   { transform: translateX(12px); }
 }
 
 /* ---------- Viskeeffekt ----------
