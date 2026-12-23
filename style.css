@@ -17,6 +17,7 @@
 	--himmel-horisont: #EAECEE;
 	--tekst: #14204A;
 	--lenke: #102BFB;
+	--kort: rgb(0 0 0 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23102BFB' fill-opacity='0.12' stroke='%23102BFB' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
@@ -27,6 +28,7 @@
 	--himmel-horisont: #4A0F2B;
 	--tekst: #EEEEED;
 	--lenke: #8FA0FF;
+	--kort: rgb(255 255 255 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%238FA0FF' fill-opacity='0.15' stroke='%238FA0FF' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Skumring: lilla himmel med varm rustrød horisont (mørk nok til god kontrast, WCAG AA) */
@@ -37,6 +39,7 @@
 	--himmel-horisont: #7F3B33;
 	--tekst: #F3E9DC;
 	--lenke: #FFB38A;
+	--kort: rgb(255 255 255 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
 }
 
@@ -218,7 +221,58 @@ a:hover {
 /* ---------- Siste aktivitet (under folden) ---------- */
 /* Når det finnes aktivitet, fyller forsiden hele vinduet, så aktiviteten starter under folden */
 body:has(.aktivitet:not([hidden])) .container {
-	min-height: calc(100svh - 16px); /* minus bodys standardmarg over og under */
+	min-height: calc(100svh - 8px); /* minus bodys standardmarg øverst */
+	box-sizing: border-box; /* padding regnes inn i høyden */
+	display: flow-root; /* margen over innholdet holdes inni, så høyden stemmer med vinduet */
+	position: relative;
+}
+
+/* Pikselhånd nederst til høyre i folden, peker ned til aktiviteten */
+.til-aktivitet {
+	position: absolute;
+	right: clamp(1.5rem, 5vw, 4rem);
+	bottom: 3rem; /* over klimalenken i hjørnet */
+	color: var(--lenke);
+	animation: hand-hopp 1.6s ease-in-out infinite;
+}
+.til-aktivitet[hidden] {
+	display: none;
+}
+.til-aktivitet svg {
+	display: block;
+	width: clamp(36px, 3.5vw, 56px);
+	height: auto;
+}
+.hand-fyll {
+	fill: #FFFFFF;
+}
+.til-aktivitet:hover {
+	animation-play-state: paused;
+}
+.til-aktivitet:focus-visible {
+	outline: 2px solid var(--lenke);
+	outline-offset: 4px;
+}
+/* Desktop: hånden står til høyre i tekstspalten, rett under lenkene */
+@media (min-width: 768px) {
+	body:has(.aktivitet:not([hidden])) .content {
+		position: relative;
+	}
+	.til-aktivitet {
+		top: calc(100% - 0.6em); /* rett under lenkene (spiser av margen under dem) */
+		bottom: auto;
+		right: 0;
+	}
+}
+@keyframes hand-hopp {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(0.5rem); }
+}
+/* Myk scrolling når man klikker på hånden */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 .aktivitet {
 	width: 75%;
@@ -229,7 +283,7 @@ body:has(.aktivitet:not([hidden])) .container {
 	line-height: 1.4;
 }
 .aktivitet h2 {
-	font-family: "Jersey 20 Charted", system-ui;
+	font-family: "Jersey 20", system-ui;
 	font-weight: 400;
 	font-size: 1.6em;
 	margin: 0 0 0.6em;
@@ -241,13 +295,18 @@ body:has(.aktivitet:not([hidden])) .container {
 	margin-bottom: 3.5rem;
 }
 .mastodon-innlegg {
+	/* Kort: svakt mørkere enn bakgrunnen på dagtid, svakt lysere i skumring og mørk modus */
 	margin: 0;
-	padding-left: 1em;
-	border-left: 4px solid var(--lenke);
+	padding: 1em 1.25em;
+	background: var(--kort);
+	border-radius: 24px;
 	white-space: pre-line; /* behold linjeskiftene fra innlegget */
+	font-size: 1.1em;
+	line-height: 1.15;
+	overflow-wrap: anywhere; /* lange lenker brytes i stedet for å sprenge bredden */
 }
 .mastodon-meta {
-	margin: 0.6em 0 0 1em;
+	margin: 0.8em 0 0 1.25em;
 	font-size: 0.85em;
 }
 /* Masonry: bildene beholder formatet sitt og fylles inn i spalter */
@@ -464,6 +523,9 @@ body:has(.aktivitet:not([hidden])) .container {
 	}
 	.bildegrid img {
 		transition: none;
+	}
+	.til-aktivitet {
+		animation: none;
 	}
 	.visk {
 		filter: none;
