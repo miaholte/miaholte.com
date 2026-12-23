@@ -215,6 +215,80 @@ a:hover {
 	40%      { transform: translateY(-0.25em); }
 }
 
+/* ---------- Siste aktivitet (under folden) ---------- */
+/* Når det finnes aktivitet, fyller forsiden hele vinduet, så aktiviteten starter under folden */
+body:has(.aktivitet:not([hidden])) .container {
+	min-height: calc(100svh - 16px); /* minus bodys standardmarg over og under */
+}
+.aktivitet {
+	width: 75%;
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 4rem 0 5rem;
+	font-size: clamp(1rem, 1.6vw, 1.5rem);
+	line-height: 1.4;
+}
+.aktivitet h2 {
+	font-family: "Jersey 20 Charted", system-ui;
+	font-weight: 400;
+	font-size: 1.6em;
+	margin: 0 0 0.6em;
+}
+.aktivitet .sprak[hidden] {
+	display: none;
+}
+.mastodon {
+	margin-bottom: 3.5rem;
+}
+.mastodon-innlegg {
+	margin: 0;
+	padding-left: 1em;
+	border-left: 4px solid var(--lenke);
+	white-space: pre-line; /* behold linjeskiftene fra innlegget */
+}
+.mastodon-meta {
+	margin: 0.6em 0 0 1em;
+	font-size: 0.85em;
+}
+/* Masonry: bildene beholder formatet sitt og fylles inn i spalter */
+.bildegrid {
+	column-count: 3;
+	column-gap: clamp(0.5rem, 1.5vw, 1.25rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.bildegrid li {
+	break-inside: avoid;
+	margin-bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.bildegrid a {
+	display: block;
+}
+.bildegrid img {
+	display: block;
+	width: 100%;
+	height: auto;
+	transition: transform 0.2s ease;
+}
+.bildegrid a:hover img {
+	transform: rotate(-2deg) scale(1.03);
+}
+.bildegrid a:focus-visible {
+	outline: 3px solid var(--lenke);
+	outline-offset: 3px;
+}
+@media (max-width: 767px) {
+	.aktivitet {
+		width: auto;
+		margin: 0 1.25rem;
+		padding: 3rem 0 4rem;
+	}
+	.bildegrid {
+		column-count: 2;
+	}
+}
+
 /* ---------- Viskeeffekt ----------
    Vanlig tekst viskes bort med musepekeren; lenkene blir stående.
    --igjen settes av skriptet: 1 = helt synlig, 0 = borte */
@@ -387,6 +461,9 @@ a:hover {
 	}
 	#logo a:hover .bokstav {
 		animation: none;
+	}
+	.bildegrid img {
+		transition: none;
 	}
 	.visk {
 		filter: none;

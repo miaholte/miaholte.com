@@ -122,6 +122,19 @@
 		</div><!--content-->
 	</div><!--container-->
 
+	<!-- Siste aktivitet: fylles inn fra data/aktivitet.json, som en automatisk jobb på GitHub oppdaterer -->
+	<section class="aktivitet" hidden>
+		<div class="mastodon" hidden>
+			<h2>Mastodon</h2>
+			<blockquote class="mastodon-innlegg"></blockquote>
+			<p class="mastodon-meta"><a class="mastodon-lenke"></a></p>
+		</div>
+		<div class="pixelfed" hidden>
+			<h2>Pixelfed</h2>
+			<ul class="bildegrid"></ul>
+		</div>
+	</section>
+
 	<script>
 	// Pakker inn hvert ord i vanlig tekst i et <span class="visk">, så CSS kan viske dem bort. Lenker røres ikke.
 	document.querySelectorAll('.content p').forEach(function (p) {
@@ -147,6 +160,50 @@
 			p.replaceChild(frag, node);
 		});
 	});
+
+	// Siste aktivitet fra Mastodon og Pixelfed (fra data/aktivitet.json)
+	function datoTekst(iso) {
+		var lang = document.documentElement.lang === 'en' ? 'en-GB' : 'nb-NO';
+		return new Date(iso).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+	}
+	var aktivitet = null;
+	function visAktivitet() {
+		if (!aktivitet) return;
+		var seksjon = document.querySelector('.aktivitet');
+		var vist = false;
+		if (aktivitet.mastodon) {
+			var m = aktivitet.mastodon;
+			document.querySelector('.mastodon-innlegg').textContent = m.tekst;
+			var lenke = document.querySelector('.mastodon-lenke');
+			lenke.href = m.url;
+			lenke.textContent = datoTekst(m.dato) + (document.documentElement.lang === 'en' ? ' · Read on Mastodon' : ' · Les på Mastodon');
+			document.querySelector('.mastodon').hidden = false;
+			vist = true;
+		}
+		if (aktivitet.pixelfed && aktivitet.pixelfed.length) {
+			var liste = document.querySelector('.bildegrid');
+			liste.textContent = '';
+			aktivitet.pixelfed.forEach(function (b) {
+				var li = document.createElement('li');
+				var a = document.createElement('a');
+				a.href = b.url;
+				var img = document.createElement('img');
+				img.src = b.bilde;
+				img.loading = 'lazy';
+				img.alt = b.tekst || (document.documentElement.lang === 'en' ? 'Photo on Pixelfed' : 'Bilde på Pixelfed');
+				a.appendChild(img);
+				li.appendChild(a);
+				liste.appendChild(li);
+			});
+			document.querySelector('.pixelfed').hidden = false;
+			vist = true;
+		}
+		seksjon.hidden = !vist;
+	}
+	fetch('data/aktivitet.json', { cache: 'no-cache' })
+		.then(function (svar) { return svar.ok ? svar.json() : null; })
+		.then(function (data) { aktivitet = data; visAktivitet(); })
+		.catch(function () { /* ingen aktivitet å vise */ });
 
 	// Navnet: hver bokstav i eget <span>, så de kan hoppe i en bølge ved hover.
 	// Lenken får aria-label, så skjermlesere leser navnet som ett ord.
@@ -181,6 +238,7 @@
 		sprakBryter.lang = TEKST[sprak].bryterLang;
 		sprakBryter.setAttribute('aria-label', TEKST[sprak].bryterNavn);
 		oppdaterBryter();
+		if (typeof visAktivitet === 'function') visAktivitet();
 		document.querySelector('.stil-knapp').setAttribute('aria-label', TEKST[sprak].stil);
 		document.querySelector('.polaroid').alt = TEKST[sprak].bilde;
 	}
