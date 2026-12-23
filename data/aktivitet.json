@@ -1,4 +1,46 @@
 {
-  "mastodon": null,
-  "pixelfed": []
+  "mastodon": {
+    "tekst": "«Kommuner har sløst med fellesskapets ressurser» Ja, det går ikke an å si det på noen annen måte… #norsktut \nhttps://www.nrk.no/artikkel/norge-kunne-tjent-mye-mer-1534466",
+    "dato": "2026-12-02T22:32:45.147Z",
+    "url": "https://snabelen.no/@miaholte/117719090144636438"
+  },
+  "pixelfed": [
+    {
+      "bilde": "bilder/pixelfed/1014538657433104543.webp",
+      "url": "https://pixelfed.social/p/miaholte/1014538657433104543",
+      "tekst": "Vegetarian shepherd’s pie, with lentils, porcini and sweet potato mash. \n\n#food #vegetarian #pie",
+      "dato": "2026-10-10T14:14:25.000Z"
+    },
+    {
+      "bilde": "bilder/pixelfed/1008810891263601378.webp",
+      "url": "https://pixelfed.social/p/miaholte/1008810891263601378",
+      "tekst": "The house I've always dreamt of...\n\n#houseoftherisingsun #sunset #norway #latesummer",
+      "dato": "2026-09-24T18:54:19.000Z"
+    },
+    {
+      "bilde": "bilder/pixelfed/1008809873097836592.webp",
+      "url": "https://pixelfed.social/p/miaholte/1008809873097836592",
+      "tekst": "Mimmi. \n\n#catsofpixelfed #pixelfedcats #pets",
+      "dato": "2026-09-24T18:50:16.000Z"
+    },
+    {
+      "bilde": "bilder/pixelfed/1008809501361739561.webp",
+      "url": "https://pixelfed.social/p/miaholte/1008809501361739561",
+      "tekst": "Field of barley, a few weeks later.\n\n#barley #fields #green #norway #crops",
+      "dato": "2026-09-24T18:48:47.000Z"
+    },
+    {
+      "bilde": "bilder/pixelfed/1008807880245752412.webp",
+      "url": "https://pixelfed.social/p/miaholte/1008807880245752412",
+      "tekst": "Field of barley \n\n#barley #field #crops #norway #green",
+      "dato": "2026-09-24T18:42:21.000Z"
+    },
+    {
+      "bilde": "bilder/pixelfed/987660008013961738.webp",
+      "url": "https://pixelfed.social/p/miaholte/987660008013961738",
+      "tekst": "Rainy meadow\n\n#summer #rainyday #meadow #norway #crops #fujifilm #fujifilmxt5",
+      "dato": "2026-07-28T10:08:15.000Z"
+    }
+  ],
+  "oppdatert": "2026-12-23T07:49:43+00:00"
 }
