@@ -17,7 +17,6 @@
 	--himmel-horisont: #EAECEE;
 	--tekst: #14204A;
 	--lenke: #102BFB;
-	--kort: rgb(0 0 0 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23102BFB' fill-opacity='0.12' stroke='%23102BFB' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Natt: dyp blå med en mørk, dyprød glød nede ved horisonten */
@@ -28,7 +27,6 @@
 	--himmel-horisont: #4A0F2B;
 	--tekst: #EEEEED;
 	--lenke: #8FA0FF;
-	--kort: rgb(255 255 255 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%238FA0FF' fill-opacity='0.15' stroke='%238FA0FF' stroke-width='2'/%3E%3C/svg%3E");
 }
 /* Skumring: lilla himmel med varm rustrød horisont (mørk nok til god kontrast, WCAG AA) */
@@ -39,7 +37,6 @@
 	--himmel-horisont: #7F3B33;
 	--tekst: #F3E9DC;
 	--lenke: #FFB38A;
-	--kort: rgb(255 255 255 / 0.06);
 	--peker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23FFB38A' fill-opacity='0.15' stroke='%23FFB38A' stroke-width='2'/%3E%3C/svg%3E");
 }
 
@@ -119,6 +116,12 @@ a:hover {
 	/* Rotasjonen får hjørnet oppe til venstre til å stikke ut;
 	   flyttes litt til høyre så kanten står optisk på linje med navnet */
 	transform: translateX(0.5em) rotate(-4deg);
+	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+/* Ved hover vipper polaroiden over til den andre siden og løftes litt, som om noen plukker den opp */
+.polaroid:hover {
+	transform: translateX(0.5em) rotate(3deg) scale(1.05);
+	box-shadow: 0 0.8em 2em rgb(0 0 0 / 0.3);
 }
 
 /* Mobil: teksten flyter rundt bildet, og fyller bredden */
@@ -274,40 +277,51 @@ body:has(.aktivitet:not([hidden])) .container {
 		scroll-behavior: smooth;
 	}
 }
+/* Samme bredde og tekststørrelse som innholdet over */
 .aktivitet {
 	width: 75%;
-	max-width: 60rem;
 	margin: 0 auto;
 	padding: 4rem 0 5rem;
-	font-size: clamp(1rem, 1.6vw, 1.5rem);
-	line-height: 1.4;
+	font-size: clamp(1rem, min(2.9vw, 4.6vh), 5rem);
+	line-height: 1.35;
+}
+@media (min-width: 1200px) {
+	.aktivitet {
+		max-width: 60ch;
+	}
+}
+/* Fra nettbrett og opp: starter på linje med tekstspalten (til høyre for bildet).
+   Innrykket = bildets bredde + polaroidrammen + mellomrommet mellom spaltene */
+@media (min-width: 768px) {
+	.aktivitet {
+		box-sizing: border-box;
+		padding-left: calc(clamp(90px, 13vw, 200px) + 2 * clamp(6px, 1.1vw, 16px) + clamp(2rem, 5vw, 6rem));
+	}
 }
 .aktivitet h2 {
 	font-family: "Jersey 20", system-ui;
 	font-weight: 400;
-	font-size: 1.6em;
-	margin: 0 0 0.6em;
+	font-size: 0.75em;
+	margin: 0 0 0.5em;
 }
 .aktivitet .sprak[hidden] {
 	display: none;
 }
 .mastodon {
-	margin-bottom: 3.5rem;
+	margin-bottom: 2em;
 }
+/* Innlegget i samme stil som lenkene: rutete lenkefont i brødtekststørrelse, og hele innlegget er en lenke */
 .mastodon-innlegg {
-	/* Kort: svakt mørkere enn bakgrunnen på dagtid, svakt lysere i skumring og mørk modus */
-	margin: 0;
-	padding: 1em 1.25em;
-	background: var(--kort);
-	border-radius: 24px;
+	display: block;
+	font-family: "Jersey 20 Charted", system-ui;
+	font-size: 1em; /* samme størrelse som brødteksten */
+	line-height: 1.35;
 	white-space: pre-line; /* behold linjeskiftene fra innlegget */
-	font-size: 1.1em;
-	line-height: 1.15;
 	overflow-wrap: anywhere; /* lange lenker brytes i stedet for å sprenge bredden */
 }
 .mastodon-meta {
-	margin: 0.8em 0 0 1.25em;
-	font-size: 0.85em;
+	margin: 0.5em 0 0;
+	font-size: max(1rem, 0.5em);
 }
 /* Masonry: bildene beholder formatet sitt og fylles inn i spalter */
 .bildegrid {
@@ -328,6 +342,7 @@ body:has(.aktivitet:not([hidden])) .container {
 	display: block;
 	width: 100%;
 	height: auto;
+	border-radius: 12px;
 	transition: transform 0.2s ease;
 }
 .bildegrid a:hover img {
@@ -342,6 +357,7 @@ body:has(.aktivitet:not([hidden])) .container {
 		width: auto;
 		margin: 0 1.25rem;
 		padding: 3rem 0 4rem;
+		font-size: clamp(1rem, 5.8vw, 2.2rem);
 	}
 	.bildegrid {
 		column-count: 2;
@@ -526,6 +542,9 @@ body:has(.aktivitet:not([hidden])) .container {
 	}
 	.til-aktivitet {
 		animation: none;
+	}
+	.polaroid {
+		transition: none;
 	}
 	.visk {
 		filter: none;

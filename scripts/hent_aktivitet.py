@@ -23,7 +23,7 @@ from PIL import Image
 MASTODON_SERVER = "https://snabelen.no"
 MASTODON_BRUKER = "miaholte"
 PIXELFED_FEED = "https://pixelfed.social/users/miaholte.atom"
-ANTALL_BILDER = 6
+ANTALL_BILDER = 7
 BILDEBREDDE = 600  # piksler; nok til skarpe bilder i rutenettet
 
 ROT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

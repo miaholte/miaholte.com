@@ -7,7 +7,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Jersey+20+Charted&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <title>Mia Holte - interaksjonsdesigner</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -128,8 +128,8 @@
 	<section class="aktivitet" id="aktivitet" hidden>
 		<div class="mastodon" hidden>
 			<h2>Mastodon</h2>
-			<blockquote class="mastodon-innlegg"></blockquote>
-			<p class="mastodon-meta"><a class="mastodon-lenke"></a></p>
+			<a class="mastodon-innlegg"></a>
+			<p class="mastodon-meta"></p>
 		</div>
 		<div class="pixelfed" hidden>
 			<h2>Pixelfed</h2>
@@ -175,10 +175,11 @@
 		var vist = false;
 		if (aktivitet.mastodon) {
 			var m = aktivitet.mastodon;
-			document.querySelector('.mastodon-innlegg').textContent = m.tekst;
-			var lenke = document.querySelector('.mastodon-lenke');
-			lenke.href = m.url;
-			lenke.textContent = datoTekst(m.dato) + (document.documentElement.lang === 'en' ? ' · Read on Mastodon' : ' · Les på Mastodon');
+			// Hele innlegget er en lenke til innlegget på Mastodon
+			var innlegg = document.querySelector('.mastodon-innlegg');
+			innlegg.href = m.url;
+			innlegg.textContent = m.tekst;
+			document.querySelector('.mastodon-meta').textContent = datoTekst(m.dato);
 			document.querySelector('.mastodon').hidden = false;
 			vist = true;
 		}
